@@ -15,8 +15,8 @@
   <title>有一份平安夜礼物，想送给你</title>
   <link rel="icon" href="./assets/icon.png">
   <link rel="preload" href="./assets/brush.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=starlight-2">
-  <script defer fetchpriority="high" src="./eve.js?v=starlight-2"></script>
+  <link rel="stylesheet" href="./style.css?v=wish-card">
+  <script defer fetchpriority="high" src="./eve.js?v=wish-card"></script>
 </head>
 <body>
 <main id="scene" data-phase="ready">
@@ -96,9 +96,21 @@
         <textarea id="wish-text" maxlength="200" rows="4" placeholder="我希望……" aria-describedby="privacy" spellcheck="false"></textarea>
         <span id="count" aria-hidden="true">0 / 200</span>
       </div>
-      <p id="privacy">寄出后，maple 能看到你的愿望。<br>不公开，也不需要署名。</p>
-      <button type="submit" id="post" class="cta" disabled>寄给 maple</button>
+      <p id="privacy">做好卡片后，记得在微信里发给 maple。</p>
+      <button type="button" id="make-card" class="cta" disabled>做成微信心愿卡</button>
+      <button type="submit" id="post" class="letter-link" disabled>直接寄到 maple 的信箱</button>
     </form>
+    <div id="card-preview" hidden>
+      <img id="card-image" alt="写给 maple 的平安夜心愿卡" draggable="true">
+      <p id="card-instructions">卡片做好啦，还没发出。<br>长按图片，发给微信里的 maple。</p>
+      <div class="card-actions">
+        <button id="copy-card" type="button" class="cta">复制愿望</button>
+        <a id="save-card" download="maple-wish.jpg">保存图片</a>
+      </div>
+      <button type="button" id="edit-card" class="letter-link">返回修改</button>
+      <textarea id="manual-copy" aria-label="长按复制愿望文字" rows="3" readonly hidden></textarea>
+      <p id="card-status" role="status" aria-live="polite"></p>
+    </div>
     <div id="delivered" hidden>
       <p class="promise">你的愿望已经寄到 maple 的信箱。<br>接下来，就交给我吧。</p>
       <button type="button" id="done" class="cta">回到星空</button>
