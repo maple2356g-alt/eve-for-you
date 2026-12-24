@@ -1,0 +1,9 @@
+# Only the finished card and its runtime assets are published.
+*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/style.css
+!/eve.js
+!/assets/
+!/assets/**

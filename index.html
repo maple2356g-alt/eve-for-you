@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#031332">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="description" content="今夜，有一份礼物想送给你。">
+  <meta property="og:title" content="有一份平安夜礼物，想送给你">
+  <meta property="og:description" content="轻触礼盒，拆开今晚的星光。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://maple2356g-alt.github.io/eve-for-you/assets/cover.jpg">
+  <meta property="og:url" content="https://maple2356g-alt.github.io/eve-for-you/">
+  <title>有一份平安夜礼物，想送给你</title>
+  <link rel="icon" href="./assets/icon.png">
+  <link rel="preload" href="./assets/brush.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <script defer fetchpriority="high" src="./eve.js"></script>
+</head>
+<body>
+<main id="scene" data-phase="ready">
+  <picture aria-hidden="true">
+    <source media="(min-aspect-ratio: 1/1)" srcset="./assets/wide.webp">
+    <img class="night" src="./assets/night.webp" alt="" fetchpriority="high">
+  </picture>
+  <div id="shade"></div>
+  <canvas id="back" aria-hidden="true"></canvas>
+  <img id="poster" alt="" aria-hidden="true" src="./assets/gift.webp" fetchpriority="high">
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <canvas id="front" aria-hidden="true"></canvas>
+  <div class="heading intro">
+    <div class="eyebrow" lang="en">Christmas Eve</div>
+    <h1>平安夜快乐</h1>
+    <p>有一份礼物，想送给你</p>
+  </div>
+  <div class="heading invitation" aria-hidden="true">
+    <div class="eyebrow" lang="en">Make a Wish</div>
+    <h2>许个愿吧</h2>
+  </div>
+  <button type="button" id="object" aria-label="拆开礼物"></button>
+  <div class="controls" id="open-controls">
+    <button type="button" id="open" class="cta">
+      <svg viewBox="0 0 24 24"><path d="M3 10v11h18V10M2 6.8h20v3.6H2zM12 7v14M12 6.8C10 1.6 7.2 1.3 6 2.7c-1 1.2-.9 4.1 6 4.1ZM12 6.8c2-5.2 4.8-5.5 6-4.1 1 1.2.9 4.1-6 4.1Z"/></svg>
+      <span id="open-label">拆开礼物</span>
+    </button>
+    <div class="date">2026 <i></i> 12 <i></i> 24</div>
+  </div>
+  <div class="controls" id="wish-controls" aria-hidden="true">
+    <button type="button" id="wish" class="cta">
+      <svg viewBox="0 0 24 24"><path d="M10 4q1 9 8 10-7 1-8 9-1-8-9-9 8-1 9-10ZM18 1q.5 4.5 5 5-4.5.5-5 5-.5-4.5-5-5 4.5-.5 5-5Z"/></svg>
+      轻触苹果许愿
+    </button>
+    <div id="drag">左右滑动，转动苹果</div>
+  </div>
+  <div id="note" aria-hidden="true">
+    <div class="ornament"><svg viewBox="0 0 110 24"><path d="M1 12H33M77 12H109M39 12l3-3 3 3-3 3z M65 12l3-3 3 3-3 3z"/><path fill="currentColor" d="M55 2Q56 11 63 12Q56 13 55 22Q54 13 47 12Q54 11 55 2"/></svg></div>
+    <p id="letter"><span>这一年，辛苦啦。</span><span>送你一颗小小的平安果，</span><span>愿你三餐四季，温暖有趣，</span><span>岁岁年年，平安喜乐。</span></p>
+    <p id="secret" hidden><span>还有一句悄悄话</span><span>如果今晚有流星，</span><span>我的那一颗，也留给你。</span></p>
+    <div class="signature" lang="en">maple</div>
+  </div>
+  <div class="controls" id="end-controls" aria-hidden="true">
+    <button type="button" id="keep" class="cta">
+      <svg viewBox="0 0 24 24"><path d="M12 21C9 18 2 13 2 8a5.3 5.3 0 0 1 10-2 5.3 5.3 0 0 1 10 2c0 5-7 10-10 13Z"/></svg>
+      收下平安
+    </button>
+    <button type="button" id="again" class="quiet" hidden>
+      <svg viewBox="0 0 24 24"><path d="M4 6v6h6M4.2 12a8.3 8.3 0 1 1 2.3 6"/></svg>
+      再看一次
+    </button>
+    <button type="button" id="return" class="quiet" hidden>回到祝福</button>
+  </div>
+  <span id="live" class="sr" role="status" aria-live="polite"></span>
+  <noscript><p>这一年，辛苦啦。送你一颗小小的平安果，<br>愿你三餐四季，温暖有趣，岁岁年年，平安喜乐。<br>maple</p><style>.controls,#object{display:none!important}</style></noscript>
+</main>
+<script>
+  // Preserve a tap on the poster while the 3D bundle is still in transit.
+  (function () {
+    var page = document.getElementById('scene');
+    function earlyTap(e) {
+      if (!e.target.closest('#object, #open')) return;
+      page.dataset.pending = 'yes';
+      document.getElementById('open-label').textContent = '正在拆开…';
+    }
+    page.addEventListener('click', earlyTap);
+    document.addEventListener('DOMContentLoaded', function () {
+      page.removeEventListener('click', earlyTap);
+      if (document.getElementById('stage').dataset.mode) return;
+      // Keep the actual letter reachable even if the script failed to download.
+      function read() {
+        page.dataset.phase = 'note';
+        page.setAttribute('data-letter','');
+        document.getElementById('note').setAttribute('aria-hidden','false');
+        var img = document.getElementById('poster');
+        img.src = './assets/apple.webp';
+        img.style.cssText = 'top:22%;width:min(75vw,42vh)';
+        document.getElementById('end-controls').hidden = true;
+        document.getElementById('object').hidden = true;
+      }
+      if (page.dataset.pending) read();
+      else document.getElementById('object').onclick=document.getElementById('open').onclick=read;
+    });
+  })();
+</script>
+</body>
+</html>
+
