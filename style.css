@@ -78,13 +78,27 @@ svg{fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-
 .letter-paper:focus-within{box-shadow:0 0 15px #ffbc5d66}
 #count{position:absolute;right:16px;bottom:7px;font:12px/1.15 system-ui;color:#786350}
 #privacy,#delivery-state,#copy-wish,#recall{font:14px/1.65 "PingFang SC",sans-serif;letter-spacing:.02em}
-#privacy{margin:14px 0;color:#e9e8eb}
+#privacy{display:flex;align-items:center;justify-content:center;gap:11px;margin:17px 0 12px;color:#f7e8cd;letter-spacing:.08em}
+#privacy:before,#privacy:after{content:"";height:1px;width:16%;background:linear-gradient(90deg,transparent,#edcc8c94)}
+#privacy:after{transform:rotate(180deg)}
 #delivery-state{color:#ffe3ae;margin:13px 0 0;text-wrap:pretty;white-space:pre-line}
 #delivery-state:empty{display:none}
 #recall,#copy-wish{color:#ffe8c3;display:flex;margin:8px auto 0;min-height:42px;text-decoration:underline;text-underline-offset:4px}
 #delivered .promise{margin:22px auto 26px}
 .letter-link{min-height:42px;padding:0 10px;margin:8px auto -8px;display:flex;font:14px/1.6 "PingFang SC",sans-serif;color:#ffe8c3;text-decoration:underline;text-underline-offset:4px}
-#make-card{display:flex;margin:0 auto}
+.wish-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(9px,3vw,14px)}
+.wish-choice{min-width:0;min-height:104px;flex-direction:column;padding:12px 3px 11px;gap:5px;
+ border:1px solid #efc97ec9;border-radius:15px;background:linear-gradient(145deg,#ffe2a012,transparent 59%,#f2cc830c),#071e42d9;
+ box-shadow:inset 0 0 17px #ffd89514,0 4px 12px #01122d42;color:#ffe5af;
+ font:400 clamp(13px,3.98vw,17px)/1.45 Paper,Song,"Songti SC",serif;transition:transform .16s,background-color .16s}
+.wish-choice svg{width:38px;height:30px;stroke-width:1.55;color:var(--gold);filter:drop-shadow(0 0 6px #ffbe574d)}
+.wish-choice #post-label{font-family:Georgia,"Times New Roman",Paper,Song,"Songti SC",serif;word-spacing:-.04em}
+.wish-choice small{font:400 clamp(12px,3.36vw,14px)/1.5 "PingFang SC","Microsoft YaHei",sans-serif;color:#e2e7f3}
+.stationery .wish-choice:disabled{opacity:1;border-color:#e4cf9a63;box-shadow:none;color:#cec9bd;background:#071b3a99}
+.wish-choice:disabled svg{opacity:.7}
+.wish-choice:disabled small{color:#c6cfdf}
+.wish-choice:enabled:active{background-color:#25406a}
+@media(hover:hover){.wish-choice:enabled:hover{background-color:#1d385e}}
 #wish-layer[data-card]{touch-action:auto;padding:calc(8px + env(safe-area-inset-top,0px)) 0 calc(10px + var(--safe))}
 #wish-layer[data-card] .stationery{background:none;box-shadow:none;border:0;padding:0;width:min(94%,480px)}
 #wish-layer[data-card] .stationery::before,#wish-layer[data-card] .seal{display:none}
@@ -111,9 +125,13 @@ svg{fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-
 #wish-layer[data-compact] .letter-paper{margin-top:14px}
 #wish-layer[data-compact] #wish-text{height:81px}
 #wish-layer[data-compact] .stationery{padding-top:15px;padding-bottom:15px}
-#wish-layer[data-compact] #privacy{margin:8px auto}
+#wish-layer[data-compact] #privacy{display:none}
+#wish-layer[data-compact] .wish-choices{margin-top:12px}
+#wish-layer[data-compact] .wish-choice{min-height:63px;gap:2px;padding:7px 2px;border-radius:12px}
+#wish-layer[data-compact] .wish-choice svg{display:none}
 @media(max-height:675px){
  .seal{height:44px}.stationery{padding-top:16px;padding-bottom:20px}.promise{margin:8px -9px 14px}
+ .wish-choice{min-height:86px;padding:9px 2px;gap:3px}.wish-choice svg{height:25px;width:32px}
  #wish-text{height:81px}#privacy{margin:10px 0}.stationery h2{font-size:32px}
 }
 @media(max-width:350px){.promise{font-size:14px;letter-spacing:0}}

@@ -15,8 +15,8 @@
   <title>有一份平安夜礼物，想送给你</title>
   <link rel="icon" href="./assets/icon.png">
   <link rel="preload" href="./assets/brush.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=wish-card">
-  <script defer fetchpriority="high" src="./eve.js?v=wish-card"></script>
+  <link rel="stylesheet" href="./style.css?v=two-wishes">
+  <script defer fetchpriority="high" src="./eve.js?v=two-wishes"></script>
 </head>
 <body>
 <main id="scene" data-phase="ready">
@@ -96,9 +96,30 @@
         <textarea id="wish-text" maxlength="200" rows="4" placeholder="我希望……" aria-describedby="privacy" spellcheck="false"></textarea>
         <span id="count" aria-hidden="true">0 / 200</span>
       </div>
-      <p id="privacy">做好卡片后，记得在微信里发给 maple。</p>
-      <button type="button" id="make-card" class="cta" disabled>做成微信心愿卡</button>
-      <button type="submit" id="post" class="letter-link" disabled>直接寄到 maple 的信箱</button>
+      <p id="privacy">想怎么告诉我？</p>
+      <div class="wish-choices" role="group" aria-labelledby="privacy">
+        <button type="button" id="make-card" class="wish-choice" aria-labelledby="card-label" aria-describedby="card-tip" disabled>
+          <svg aria-hidden="true" viewBox="0 0 40 32">
+            <g transform="rotate(-8 19 17)">
+              <rect x="4.5" y="6" width="29" height="21.5" rx="3" fill="#f5bd6821"/>
+              <path d="m5 23 8-8 6 6 4-4 10 8"/>
+              <circle cx="23" cy="11.7" r="2" stroke="none" fill="currentColor"/>
+            </g>
+            <path d="M33 0q.5 5 5 6-4.5.5-5 6-.5-5.5-5-6 4.5-1 5-6Z" fill="currentColor" stroke="none"/>
+          </svg>
+          <span id="card-label">做成微信心愿卡</span>
+          <small id="card-tip">生成后用微信转发</small>
+        </button>
+        <button type="submit" id="post" class="wish-choice" aria-labelledby="post-label" aria-describedby="post-tip" disabled>
+          <svg aria-hidden="true" viewBox="0 0 40 32">
+            <rect x="4" y="6.5" width="31" height="21" rx="3" fill="#f5bd6821"/>
+            <path d="m5.5 8 12 10a3 3 0 0 0 4 0l12-10M5.5 26l10-9.5M33.5 26l-10-9.5"/>
+            <path d="M32.5 0q.5 5 5 6-4.5.5-5 6-.5-5.5-5-6 4.5-1 5-6Z" stroke="#112342" stroke-width="1" fill="currentColor"/>
+          </svg>
+          <span id="post-label">寄到 maple 的信箱</span>
+          <small id="post-tip">需先开启 VPN</small>
+        </button>
+      </div>
     </form>
     <div id="card-preview" hidden>
       <img id="card-image" alt="写给 maple 的平安夜心愿卡" draggable="true">
