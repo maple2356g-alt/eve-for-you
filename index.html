@@ -72,7 +72,7 @@
   <span id="live" class="sr" role="status" aria-live="polite"></span>
   <noscript><p>这一年，辛苦啦。送你一颗小小的平安果，<br>愿你三餐四季，温暖有趣，岁岁年年，平安喜乐。<br>maple</p><style>.controls,#object{display:none!important}</style></noscript>
 </main>
-<audio id="carol" preload="auto" loop playsinline webkit-playsinline src="./assets/jingle-bells.mp3?v=box"></audio>
+<audio id="carol" autoplay preload="auto" loop playsinline webkit-playsinline src="./assets/jingle-bells.mp3?v=box"></audio>
 <button type="button" id="sound" aria-pressed="false" aria-label="播放八音盒《铃儿响叮当》" hidden>
   <svg viewBox="0 0 24 24" aria-hidden="true">
     <path d="M9 17.2V6.5L19.5 4v10.7M9 10l10.5-2.5"/>
@@ -85,13 +85,12 @@
 </button>
 <span role="status" id="sound-status"></span>
 <script>
-  // Play on the original user gesture, even if WebGL is still loading.
+  // Start independently of WebGL. A browser may defer audible playback until a gesture.
   (function () {
     var track = document.getElementById('carol');
     var control = document.getElementById('sound');
     var status = document.getElementById('sound-status');
-    var page = document.getElementById('scene');
-    var wanted = true, started = false, ticket = 0, timer, down;
+    var wanted = true, ticket = 0, timer;
     control.hidden = false;
 
     function display(state) {
@@ -102,23 +101,26 @@
     }
     function retryHint() {
       display('paused');
-      status.textContent = '轻点音符，重新播放';
+      status.textContent = '轻触页面，重试音乐';
       clearTimeout(timer);
       timer = setTimeout(function () { status.textContent = ''; }, 3000);
     }
-    function play() {
-      if (!wanted || document.hidden || !track.paused) return;
+    function play(gesture) {
+      if (!wanted || document.hidden || (!track.paused && !track.error)) return;
+      if (track.error && !gesture) return;
       var request = ++ticket;
-      started = true;
-      status.textContent = '';
-      display('loading');
+      function rejected(error) {
+        if (request !== ticket || !wanted || document.hidden) return;
+        // Policy rejections are expected on some phones. Keep the greeting unobscured.
+        if (error && error.name === 'NotAllowedError') display('waiting');
+        else if (gesture) retryHint();
+        else display('waiting');
+      }
       try {
         if (track.error) track.load();
         var promise = track.play();
-        if (promise) promise.catch(function () {
-          if (request === ticket && wanted && !document.hidden) retryHint();
-        });
-      } catch (_) { retryHint(); }
+        if (promise && promise.catch) promise.catch(rejected);
+      } catch (error) { rejected(error); }
     }
     function pause() {
       ++ticket;
@@ -127,33 +129,37 @@
     }
     track.addEventListener('playing', function () {
       if (!wanted || document.hidden) { pause(); return; }
+      status.textContent = '';
       display('playing');
     });
     track.addEventListener('pause', function () { if (track.paused) display('paused'); });
-    track.addEventListener('error', function () { if (started && wanted) retryHint(); });
-    control.addEventListener('click', function () {
-      if (track.paused) { wanted = true; play(); }
-      else { wanted = false; pause(); }
+    track.addEventListener('error', function () { if (wanted) display('waiting'); });
+    track.addEventListener('play', function () {
+      if (!wanted || document.hidden) pause();
+      else if (!track.paused && control.dataset.state !== 'playing') display('loading');
     });
-    page.addEventListener('pointerdown', function (e) {
-      if (e.isPrimary && e.button === 0 && e.target.id === 'object') down = [e.clientX, e.clientY];
-    }, true);
-    page.addEventListener('pointerup', function (e) {
-      if (!e.isPrimary) return;
-      if (down && e.target.id === 'object' && Math.hypot(e.clientX-down[0],e.clientY-down[1]) < 9) play();
-      down = null;
-    }, true);
-    page.addEventListener('pointercancel', function () { down = null; });
-    page.addEventListener('click', function (e) {
-      if (e.target.closest('#object,#open,#wish,#keep,#again')) play();
-    }, true);
+    control.addEventListener('click', function () {
+      if (track.paused || track.error) { wanted = true; play(true); }
+      else { wanted = false; track.autoplay = false; pause(); }
+    });
+    function gesture(e) {
+      if (control.contains(e.target) || e.isPrimary === false || e.button > 0) return;
+      play(true);
+    }
+    ['pointerdown','touchstart','touchend','pointerup','click','keydown'].forEach(function (name) {
+      document.addEventListener(name, gesture, {capture:true, passive:true});
+    });
+    function start() { play(false); }
     function visibility() {
       if (document.hidden) pause();
-      else if (started && wanted) play();
+      else start();
     }
+    document.addEventListener('WeixinJSBridgeReady', start, {once:true});
     document.addEventListener('visibilitychange', visibility);
     window.addEventListener('pagehide', pause);
     window.addEventListener('pageshow', visibility);
+    display('waiting');
+    start();
   })();
 </script>
 <script>
