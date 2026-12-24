@@ -15,8 +15,8 @@
   <title>有一份平安夜礼物，想送给你</title>
   <link rel="icon" href="./assets/icon.png">
   <link rel="preload" href="./assets/brush.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=star-trail">
-  <script defer fetchpriority="high" src="./eve.js?v=star-trail"></script>
+  <link rel="stylesheet" href="./style.css?v=quiet-wish">
+  <script defer fetchpriority="high" src="./eve.js?v=quiet-wish"></script>
 </head>
 <body>
 <main id="scene" data-phase="ready">
@@ -39,7 +39,7 @@
     <h2>许个愿吧</h2>
   </div>
   <div id="apple-hint" aria-hidden="true">
-    <span>悄悄连点我三下</span>
+    <span>许愿后，再点我试试看</span>
     <svg viewBox="0 0 152 68">
       <path d="M31 4C26 36 90 19 82 7C75 -3 49 30 103 48" stroke="#ffdf9e" stroke-width="1.4" opacity=".95" stroke-dasharray="2.25 3.8"/>
       <path d="M96 39Q101 45 107 49Q100 50 94 53" stroke="#ffe6ad" stroke-width="1.6"/>
@@ -63,25 +63,6 @@
       轻触苹果许愿
     </button>
     <div id="drag">左右滑动，转动苹果</div>
-  </div>
-  <div id="star-trail" aria-hidden="true">
-    <svg viewBox="0 0 286 40" stroke="none">
-      <defs>
-        <linearGradient id="star-wire">
-          <stop stop-color="#ffdc83" stop-opacity="0"/><stop offset=".16" stop-color="#ffdc9c"/>
-          <stop offset=".82" stop-color="#ffdd95"/><stop offset="1" stop-color="#ffdd95" stop-opacity="0"/>
-        </linearGradient>
-        <radialGradient id="star-glow">
-          <stop stop-color="#ffc459" stop-opacity=".95"/><stop offset="1" stop-color="#ffcc67" stop-opacity="0"/>
-        </radialGradient>
-      </defs>
-      <path d="M0 7 Q143 48 286 7" stroke="url(#star-wire)" stroke-width=".75" opacity=".65"/>
-      <g class="star">
-        <circle r="15" stroke="none" fill="url(#star-glow)"/>
-        <path d="M0-8.7Q1.25-1.7 7.25 0Q1.25 1.7 0 8.7Q-1.25 1.7-7.25 0Q-1.25-1.7 0-8.7Z"/>
-      </g>
-    </svg>
-    <div id="star-message"></div>
   </div>
   <div id="note" aria-hidden="true">
     <div class="ornament"><svg viewBox="0 0 110 24"><path d="M1 12H33M77 12H109M39 12l3-3 3 3-3 3z M65 12l3-3 3 3-3 3z"/><path fill="currentColor" d="M55 2Q56 11 63 12Q56 13 55 22Q54 13 47 12Q54 11 55 2"/></svg></div>
