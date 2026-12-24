@@ -1,5 +1,7 @@
 @font-face{font-family:Brush;src:url(./assets/brush.woff) format('woff');font-display:swap}
 @font-face{font-family:Song;src:url(./assets/serif.woff) format('woff');font-display:swap}
+@font-face{font-family:Hint;src:url(./assets/hint.woff) format('woff');font-display:swap}
+@font-face{font-family:Starlight;src:url(./assets/starlight.woff) format('woff');font-display:swap}
 @font-face{font-family:Ink;src:url(./assets/script.woff) format('woff');font-display:swap}
 @font-face{font-family:Cormorant;src:url(./assets/display.woff) format('woff');font-display:swap}
 :root{color-scheme:dark;--gold:#ffdf9c;--milk:#fff3d4;--h:1vh;--w:1vw;--safe:env(safe-area-inset-bottom,0px);--g:min(14vh,25.5vw)}
@@ -35,6 +37,53 @@ svg{fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-
 .date{font-size:clamp(12px,min(1.86vh,3.85vw),22px);color:#e4d7be;letter-spacing:.2em;gap:.7em;margin-top:4vh}
 .date i{margin-top:.1em;background:var(--gold);width:.18em;height:.18em;border-radius:50%}
 #drag{margin-top:2.35vh;color:#f1e7d5;letter-spacing:.16em;font-size:max(.77em,13px)}
+#apple-hint,#star-trail{position:absolute;pointer-events:none;visibility:hidden;opacity:0;
+ text-shadow:0 1px 4px #031938,0 0 16px #021d4c;transition:opacity .25s,visibility .25s}
+#apple-hint{font:400 clamp(12px,calc(.145 * var(--radius)),32px)/1.25 Hint,Brush,KaiTi,serif;
+ left:calc(50% - 1.347 * var(--radius));top:calc(48.6% - 1.34 * var(--radius));color:#ffe6aa;
+ letter-spacing:.05em;white-space:nowrap;filter:drop-shadow(0 0 6px #fddd774c)}
+#apple-hint span{display:block;transform:rotate(-8deg)}
+#apple-hint svg{display:block;position:absolute;width:8em;height:auto;left:.28em;top:1.5em;filter:drop-shadow(0 0 5px #ffcf6e4d)}
+[data-phase=fruit] #apple-hint{visibility:visible;opacity:1;transition:opacity .75s .24s,visibility 0s .24s}
+#star-trail{top:39.8%;left:0;width:100%;color:#ffeac3;letter-spacing:.08em;
+ font:500 clamp(12px,min(3.5vw,1.76vh),22px)/1.4 Starlight,Song,"Songti SC",serif}
+#star-trail svg{width:min(59.5vw,30vh,368px);height:auto;overflow:visible;display:block;
+ margin:0 auto .88vh;filter:drop-shadow(0 1px 3px #10244d)}
+#star-message{min-height:1.4em;filter:drop-shadow(0 1px 4px #001635)}
+.star circle{opacity:0;transition:opacity .2s}
+.star path{stroke:#e5d8bb;stroke-width:1.22;fill:#133467;opacity:.84;transform:scale(.77);
+ transition:fill .2s,stroke .2s,opacity .2s,transform .2s}
+.star.next path{transform:scale(.93);stroke:#ffe4a3;opacity:1}
+.star.next circle{opacity:.22}
+.star.lit path{transform:scale(1);stroke:#ffebbd;stroke-width:.8;fill:#fff8cf;opacity:1}
+.star.lit circle{opacity:.57}
+[data-stars] .ornament{visibility:hidden}
+[data-stars][data-settled] #star-trail{opacity:1;visibility:visible;transition:opacity .46s,visibility 0s}
+#scene[data-unlocking] #end-controls{visibility:hidden;opacity:0;transition:opacity .22s,visibility .22s}
+@media(min-height:561px){[data-stars] #end-controls{top:84.5%}}
+@media(max-height:560px){
+ #apple-hint{left:calc(50% - max(1.347 * var(--radius),8.3em))}
+ #star-trail{top:38%}
+ #star-trail svg{width:min(60vw,26vh);margin-bottom:.45vh}
+}
+@media(max-height:560px) and (min-aspect-ratio:1/1){
+ #apple-hint{left:calc(50% - 1.34 * var(--radius) - 3em)}
+ #apple-hint svg{top:1.3em;left:1.6em;width:7.4em}
+ #star-trail{display:flex;align-items:center;justify-content:center;gap:12px;top:37.7%;height:8vh;letter-spacing:.03em}
+ #star-trail svg{width:min(37vw,53vh);margin:0}
+}
+@media(prefers-reduced-motion:no-preference){
+ [data-phase=fruit] #apple-hint{animation:whisper 3.2s ease-in-out infinite}
+ [data-phase=fruit] #apple-hint g{animation:glimmer 1.9s ease-in-out infinite}
+ [data-stars] .star.next circle{animation:beckon 1.85s ease-in-out infinite}
+ [data-stars] .star.next:last-child circle{animation-duration:1.12s}
+ [data-stars] .star.lit path{animation:ignite .44s ease-out}
+ [data-unlocking] #star-trail svg{transition:opacity .31s .24s;opacity:.18}
+}
+@keyframes whisper{0%,100%{transform:translateY(1.5px)}50%{transform:translateY(-2px)}}
+@keyframes glimmer{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes beckon{0%,100%{opacity:.13;transform:scale(.8)}50%{opacity:.63;transform:scale(1.14)}}
+@keyframes ignite{0%{transform:scale(.9)}40%{transform:scale(1.55);fill:#fff}100%{transform:scale(1)}}
 #note{top:46%;transform:translateY(12px);color:#fff1d6;font-size:clamp(15px,min(2.47vh,4.94vw),32px);text-shadow:0 2px 7px #011435,0 1px 14px #011435}
 .ornament{color:var(--gold);height:3vh;display:flex;align-items:center;justify-content:center;margin-bottom:1.49vh}
 .ornament svg{width:auto;height:100%;stroke-width:1}
