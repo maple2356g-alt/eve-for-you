@@ -45,6 +45,17 @@ svg{fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-
 .quiet{font-size:.87em;min-height:44px;color:#ffe8be}
 #secret span:first-child{font:400 min(4.25vh,9vw)/1.5 Brush,KaiTi,serif;margin-bottom:1.6vh;color:#ffe4a6}
 .sr{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+#sound,#sound-status{position:fixed;z-index:2;top:calc(env(safe-area-inset-top,0px) + 9px);right:calc(env(safe-area-inset-right,0px) + 11px);color:var(--gold)}
+#sound{width:44px;height:44px;touch-action:manipulation;border-radius:50%}
+#sound::before{content:"";position:absolute;inset:5px;border-radius:50%;border:1px solid #ffde9b8c;background:#02133185}
+#sound svg{position:relative;width:19px;height:19px;stroke-width:1.75}
+#sound[aria-pressed=true]::before{background:#70553247;border-color:#ffdf9ce6;box-shadow:0 0 14px #fbb84d4f,inset 0 0 9px #ffce802b}
+#sound[aria-pressed=true] svg{animation:sway 2.4s ease-in-out infinite}
+#sound .muted{visibility:hidden;stroke-width:2.1;filter:drop-shadow(1px -1px #021331)}
+#sound[data-state=paused] .muted{visibility:visible}
+#sound-status{right:calc(env(safe-area-inset-right,0px) + 57px);font:13px/44px sans-serif;pointer-events:none;text-shadow:0 1px 4px #001333}
+@keyframes sway{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(10deg)}}
+@media(prefers-reduced-motion:reduce){#sound[aria-pressed=true] svg{animation:none}}
 noscript p{position:absolute;top:73%;width:100%;font-size:3.52vw;line-height:1.9}
 [data-phase=ready] .intro,[data-phase=ready] #open-controls,[data-phase=fruit] .invitation,[data-phase=fruit] #wish-controls,[data-letter] #note,[data-letter] #end-controls{opacity:1;visibility:visible;transform:translateY(0)}
 [data-letter] #shade{opacity:1}
