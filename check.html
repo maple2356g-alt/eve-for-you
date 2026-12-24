@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#061634">
+<title>星愿信箱 · 寄信检测</title>
+<link rel="icon" href="./assets/icon.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#061634;color:#fff4de;text-align:center;line-height:1.8;font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main{min-height:100vh;min-height:100svh;display:flex;padding:26px 16px;align-items:center;justify-content:center;background:linear-gradient(#0313353d,#03163791),url('./assets/night.webp') center/cover}
+section{position:relative;max-width:370px;width:100%;padding:40px 18px 27px;border-radius:24px;border:1px solid #e5bf8194;background:linear-gradient(165deg,#102d55ed,#031231ed);box-shadow:0 10px 46px #0109238c}
+section::before{position:absolute;content:'';inset:6px;border:1px solid #eac48238;border-radius:18px;pointer-events:none}
+svg{color:#f4d394;width:86px;display:block;margin:0 auto}
+h1{margin:8px 0 10px;font:normal 27px/1.5 "STSong","Songti SC",serif;color:#ffe4af;letter-spacing:2px}
+p{font-size:15px;margin:0 0 24px;white-space:pre-line;text-wrap:balance}
+button{font:inherit;min-height:48px;cursor:pointer;color:#192342;background:linear-gradient(120deg,#fff2ce,#f0c480);border-radius:99px;padding:0 32px;border:0;touch-action:manipulation}
+button:disabled{opacity:.75}
+a{display:block;width:max-content;margin:18px auto 0;color:#f0ddba;text-underline-offset:5px;padding:4px;font-size:14px}
+footer{font-size:12px;color:#c0cbdc;margin:16px 0 0}
+</style>
+</head>
+<body>
+<main>
+<section>
+<svg viewBox="0 0 92 62" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+<path fill="#be3534" d="M18 18h56v37H18z"/><path fill="#942c3c" d="M18 55l28-24 28 24Z"/>
+<path fill="#b43539" d="M18 18l28 23 28-23Z"/>
+<path fill="#fce7b2" stroke="none" d="M46 30c1.4 5 2.5 7 7 8-4.5 1.3-5.7 3-7 8-1.6-5-2.5-7-7-8 4.4-1 5.6-3 7-8M26 1q1 7 6 7-5 0-6 7-1-7-6-7 5 0 6-7M80 4q2 9 8 9-6 0-8 9-1-9-8-9 7 0 8-9M6 28q1 6 5 6-4 1-5 6-1-5-5-6 4 0 5-6"/>
+</svg>
+<div role="status" aria-live="polite">
+<h1>星愿信箱</h1>
+<p id="summary">在准备寄信的手机上点一下，<br>看看当前网络能否连上信箱。</p>
+</div>
+<button type="button" disabled>检测寄信通道</button>
+<a href="./?v=starlight-2">打开平安果</a>
+<footer>只发送空白请求，不会写入或读取信件。</footer>
+<noscript>请允许网页运行 JavaScript 后重新打开。</noscript>
+</section>
+</main>
+<script>(()=>{var c="https://maple-starlit-post-1224.magicclock131072.chatgpt.site/api/wishes";function d(o,r){return new Promise((i,n)=>{let t=new XMLHttpRequest;t.open("POST",c,!0),t.timeout=r,t.setRequestHeader("Content-Type","text/plain;charset=UTF-8"),t.onload=()=>{try{i({status:t.status,state:JSON.parse(t.responseText).state})}catch(e){n(e)}},t.onerror=t.ontimeout=t.onabort=()=>n(Error("unavailable")),t.send(o)})}async function f(o,r,i){if(i||typeof AbortController!="function"||typeof fetch!="function")return d(o,r);let n=new AbortController,t=setTimeout(()=>n.abort(),r);try{let e=await fetch(c,{method:"POST",credentials:"omit",referrerPolicy:"no-referrer",redirect:"error",body:o,signal:n.signal,cache:"no-store"});return{status:e.status,state:(await e.json()).state}}finally{clearTimeout(t)}}async function u(o,r){let i=JSON.stringify(o),n=[5200,6600,7800];for(let t=0;t<n.length;t++){t&&(r(t),await new Promise(e=>setTimeout(e,t===1?380:1e3)));try{let e=await f(i,n[t],t===1);if(e.status>=200&&e.status<500&&e.status!==408&&typeof e.state=="string")return e}catch(e){}}throw Error("unconfirmed")}var a=document.querySelector("h1"),l=document.getElementById("summary"),s=document.querySelector("button");s.disabled=!1;s.onclick=async()=>{if(s.disabled)return;s.disabled=!0,a.removeAttribute("data-result"),a.textContent="\u6B63\u5728\u8FDE\u63A5\u4FE1\u7BB1",s.textContent="\u68C0\u6D4B\u4E2D\u2026",l.textContent=`\u4F7F\u7528\u548C\u5BC4\u4FE1\u65F6\u4E00\u6837\u7684\u901A\u9053\u3002
+\u8BF7\u7A0D\u7B49\u7247\u523B\u3002`;let o=!1,r=0;try{let i=await u({action:"send",key:"0".repeat(48),message:""},n=>{r=n,l.textContent=`\u8FDE\u63A5\u6709\u70B9\u6162\uFF0C\u6B63\u5728\u91CD\u8BD5\u3002
+\u7B2C `+(n+1)+" \u6B21\u8FDE\u63A5\uFF0C\u5171\u5C1D\u8BD5 3 \u6B21\u3002"});i.status===422&&i.state==="invalid"?(o=!0,a.textContent="\u5BC4\u4FE1\u901A\u9053\u53EF\u7528",l.textContent=r?"\u7B2C "+(r+1)+` \u6B21\u8FDE\u63A5\u6210\u529F\uFF0C\u7F51\u7EDC\u6709\u4E9B\u6CE2\u52A8\u3002
+\u5BC4\u4FE1\u65F6\u8BF7\u7B49\u5230\u663E\u793A\u300C\u613F\u671B\u5DF2\u5BC4\u51FA\u300D\u3002`:`\u8FD9\u53F0\u624B\u673A\u73B0\u5728\u53EF\u4EE5\u8FDE\u4E0A\u4FE1\u7BB1\u3002
+\u5BC4\u4FE1\u65F6\u8BF7\u7B49\u5230\u663E\u793A\u300C\u613F\u671B\u5DF2\u5BC4\u51FA\u300D\u3002`):(a.textContent="\u901A\u9053\u6682\u65F6\u4E0D\u53EF\u7528",l.textContent=`\u8BF7\u7528\u6D4F\u89C8\u5668\u6253\u5F00\u539F\u94FE\u63A5\u518D\u8BD5\u3002
+\u8FD9\u6B21\u68C0\u6D4B\u6CA1\u6709\u5BC4\u51FA\u4FE1\u4EF6\u3002`)}catch(i){a.textContent="\u6682\u65F6\u8FDE\u4E0D\u4E0A\u4FE1\u7BB1",l.textContent=`\u8BF7\u5207\u6362 Wi-Fi \u6216\u624B\u673A\u6D41\u91CF\u518D\u6D4B\u4E00\u6B21\u3002
+\u4E5F\u53EF\u4EE5\u5728\u7CFB\u7EDF\u6D4F\u89C8\u5668\u4E2D\u6253\u5F00\u6B64\u9875\u3002`}finally{s.textContent="\u518D\u6D4B\u4E00\u6B21",s.disabled=!1,a.dataset.result=o?"ok":"fail"}};})();
+</script>
+</body>
+</html>
