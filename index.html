@@ -14,8 +14,8 @@
   <title>有一份平安夜礼物，想送给你</title>
   <link rel="icon" href="./assets/icon.png">
   <link rel="preload" href="./assets/brush.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=bells">
-  <script defer fetchpriority="high" src="./eve.js"></script>
+  <link rel="stylesheet" href="./style.css?v=ten-stars">
+  <script defer fetchpriority="high" src="./eve.js?v=ten-stars"></script>
 </head>
 <body>
 <main id="scene" data-phase="ready">
@@ -72,6 +72,41 @@
   <span id="live" class="sr" role="status" aria-live="polite"></span>
   <noscript><p>这一年，辛苦啦。送你一颗小小的平安果，<br>愿你三餐四季，温暖有趣，岁岁年年，平安喜乐。<br>maple</p><style>.controls,#object{display:none!important}</style></noscript>
 </main>
+<div id="wish-layer" hidden>
+  <section class="stationery" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <button id="fold" type="button" aria-label="收起心愿卡">
+      <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="seal" aria-hidden="true">
+      <svg viewBox="0 0 94 62">
+        <g stroke-width="1.5"><path d="M24 28l23-17 23 17v27H24z" fill="#432c23"/>
+        <path d="M30 37V16h34v21L47 49Z" fill="#fae7c0" stroke="#fff0c8"/>
+        <path d="M24 28l23 16 23-16v27H24z" fill="#ac2635"/>
+        <path d="M24 55l20-15q3-2 6 0l20 15" fill="#d24438"/>
+        <path d="M47 22q1 7 7 7-6 0-7 7-1-7-7-7 6 0 7-7Z" fill="#b33835" stroke="none"/></g>
+        <path fill="currentColor" stroke="none" d="M12 19q1 7 6 7-5 0-6 7-1-7-6-7 5 0 6-7ZM75 4q1 8 7 8-6 0-7 8-1-8-7-8 6 0 7-8ZM84 36q1 5 5 5-4 0-5 5-1-5-5-5 4 0 5-5ZM27 5q.5 4 4 4-3.5 0-4 4-.5-4-4-4 3.5 0 4-4Z"/>
+      </svg>
+    </div>
+    <h2 id="wish-title">再许个愿吧</h2>
+    <form id="compose" autocomplete="off">
+      <p class="promise">看来你真的很喜欢我送你的平安果。<br>那就让我满足你一个愿望吧。</p>
+      <div class="letter-paper">
+        <label for="wish-text">写给 maple</label>
+        <textarea id="wish-text" maxlength="200" rows="4" placeholder="我希望……" aria-describedby="privacy" spellcheck="false"></textarea>
+        <span id="count" aria-hidden="true">0 / 200</span>
+      </div>
+      <p id="privacy">寄出后，maple 能看到你的愿望。<br>不公开，也不需要署名。</p>
+      <button type="submit" id="post" class="cta" disabled>寄给 maple</button>
+    </form>
+    <div id="delivered" hidden>
+      <p class="promise">你的愿望已经寄到 maple 的信箱。<br>接下来，就交给我吧。</p>
+      <button type="button" id="done" class="cta">回到星空</button>
+      <button type="button" id="recall">撤回这封信</button>
+    </div>
+    <p id="delivery-state" role="status" aria-live="polite"></p>
+    <button type="button" id="copy-wish" hidden>复制愿望，去微信发给 maple</button>
+  </section>
+</div>
 <audio id="carol" autoplay preload="auto" loop playsinline webkit-playsinline src="./assets/jingle-bells.mp3?v=box"></audio>
 <button type="button" id="sound" aria-pressed="false" aria-label="播放八音盒《铃儿响叮当》" hidden>
   <svg viewBox="0 0 24 24" aria-hidden="true">
